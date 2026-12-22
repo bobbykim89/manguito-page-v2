@@ -1,5 +1,6 @@
 import { Schema, model, type HydratedDocument, type Types } from 'mongoose'
 import { LIMITS } from '../dto/limits'
+import { createdAtDefault } from './createdAtDefault'
 
 const modelName: string = 'post'
 
@@ -29,7 +30,7 @@ const postSchema: Schema<PostModel> = new Schema<PostModel>({
   },
   createdAt: {
     type: Date,
-    default: Date.now,
+    default: createdAtDefault,
   },
   updatedAt: {
     type: Date,

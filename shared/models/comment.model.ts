@@ -1,5 +1,6 @@
 import { Schema, model, type HydratedDocument, type Types } from 'mongoose'
 import { LIMITS } from '../dto/limits'
+import { createdAtDefault } from './createdAtDefault'
 
 const modelName: string = 'comment'
 
@@ -31,7 +32,7 @@ const commentSchema: Schema<CommentModel> = new Schema<CommentModel>({
   },
   createdAt: {
     type: Date,
-    default: Date.now,
+    default: createdAtDefault,
   },
 })
 

@@ -1,5 +1,6 @@
 import { HydratedDocument, Schema, model, type Types } from 'mongoose'
 import { LIMITS } from '../dto/limits'
+import { createdAtDefault } from './createdAtDefault'
 
 const modelName: string = 'user'
 
@@ -46,7 +47,7 @@ const userSchema: Schema<UserModel> = new Schema<UserModel>(
     },
     createdAt: {
       type: Date,
-      default: Date.now,
+      default: createdAtDefault,
     },
     updatedAt: {
       type: Date,

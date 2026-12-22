@@ -59,3 +59,27 @@ describe('createdAt', () => {
     expect('date' in got.json.data).toBe(false)
   })
 })
+
+describe('documents the old version wrote (date only, before copy runs again)', () => {
+  it('a post and its comment answer their stored date as createdAt', async () => {
+    const { id } = await insertUser('MANAGER')
+    const conn = (await db()).connection
+    const post = await conn.collection('posts').insertOne({
+      content: 'written by the old version',
+      imageId: 'fake-folder/old',
+      author: new mongoose.Types.ObjectId(id),
+      date: new Date('2022-03-04T05:06:07.008Z'),
+      updatedAt: new Date('2022-03-04T05:06:07.008Z'),
+    })
+    await conn.collection('comments').insertOne({
+      text: 'old comment',
+      author: new mongoose.Types.ObjectId(id),
+      post: post.insertedId,
+      date: new Date('2022-03-05T00:00:00.000Z'),
+    })
+    const got = await api('GET', `/api/post/${post.insertedId}`)
+    expect(got.json.data.post.createdAt).toBe('2022-03-04T05:06:07.008Z')
+    const comments = await api('GET', `/api/comment/${post.insertedId}`)
+    expect(comments.json.data[0].createdAt).toBe('2022-03-05T00:00:00.000Z')
+  })
+})

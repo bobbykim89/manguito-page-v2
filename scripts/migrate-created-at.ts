@@ -9,9 +9,14 @@
  * so code reading either field works. `cleanup` removes date where createdAt
  * is set and drops the old `date_-1` index on posts.
  *
- * Rollout: copy on each database before merging the rename; merge and let it
- * deploy; copy again (for documents the old version created in between);
- * cleanup once the new version has proved itself.
+ * Rollout: copy on each database right before merging the rename; merge and
+ * let it deploy; copy again as soon as the deploy is live (for documents the
+ * old version created in between); cleanup once the new version has proved
+ * itself. Don't create posts between the two copies: until the second one, a
+ * post the old version wrote has no createdAt, so the new version shows its
+ * date (the schema default reads date) but sorts it after every other post.
+ * Rolling back to the old version before cleanup shows posts the new version
+ * created with their request time and last in the list.
  *
  * Without --apply nothing is written: it prints what would change. It prints
  * collection names and counts only, never document values. Exits 1 when
