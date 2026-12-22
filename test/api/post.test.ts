@@ -81,5 +81,8 @@ describe('documents the old version wrote (date only, before copy runs again)', 
     expect(got.json.data.post.createdAt).toBe('2022-03-04T05:06:07.008Z')
     const comments = await api('GET', `/api/comment/${post.insertedId}`)
     expect(comments.json.data[0].createdAt).toBe('2022-03-05T00:00:00.000Z')
+    expect(comments.json.data[0].post.createdAt).toBe(
+      '2022-03-04T05:06:07.008Z',
+    )
   })
 })
