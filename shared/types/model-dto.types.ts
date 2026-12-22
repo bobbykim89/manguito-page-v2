@@ -17,7 +17,7 @@ export interface CommentType extends WithParsedId<
 > {
   author: AuthorType
   /** null when the post was deleted before comments were removed with it */
-  post: Pick<PostType, '_id' | 'date' | 'updatedAt'> | null
+  post: Pick<PostType, '_id' | 'createdAt' | 'updatedAt'> | null
 }
 
 /** GET /api/post/:id: a post and its neighbours (newest first, wrapping). */

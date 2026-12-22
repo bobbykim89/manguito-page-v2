@@ -19,7 +19,7 @@ export const insertUser = async (
     email,
     password: 'not-a-real-hash',
     role,
-    date: new Date(),
+    createdAt: new Date(),
     updatedAt: new Date(),
   })
   const id = res.insertedId.toString()

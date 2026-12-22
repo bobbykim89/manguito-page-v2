@@ -43,7 +43,7 @@ describe('post page', () => {
       content: 'a server-rendered caption',
       imageId: 'test/manguito-image',
       author: new mongoose.Types.ObjectId(id),
-      date: new Date(),
+      createdAt: new Date(),
       updatedAt: new Date(),
     })
     try {

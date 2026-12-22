@@ -16,7 +16,7 @@ const post = {
   content: 'hi',
   imageId: 'fake/p1',
   author: { _id: 'u1', name: 'mango' },
-  date: '2026-11-20T00:00:00.000Z',
+  createdAt: '2026-11-20T00:00:00.000Z',
   updatedAt: '2026-11-20T00:00:00.000Z',
 }
 

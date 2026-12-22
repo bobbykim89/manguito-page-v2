@@ -10,7 +10,7 @@ const post = {
   content: 'a post about Manguito',
   imageId: 'folder/bird',
   author: { _id: 'u1', name: 'mango' },
-  date: new Date().toISOString(),
+  createdAt: new Date().toISOString(),
   updatedAt: new Date().toISOString(),
 }
 

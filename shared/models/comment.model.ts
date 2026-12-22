@@ -1,5 +1,6 @@
 import { Schema, model, type HydratedDocument, type Types } from 'mongoose'
 import { LIMITS } from '../dto/limits'
+import { createdAtDefault } from './createdAtDefault'
 
 const modelName: string = 'comment'
 
@@ -8,7 +9,7 @@ export interface CommentModel {
   text: string
   author: Types.ObjectId
   post: Types.ObjectId
-  date: Date
+  createdAt: Date
 }
 
 export type CommentDocument = HydratedDocument<CommentModel>
@@ -29,9 +30,9 @@ const commentSchema: Schema<CommentModel> = new Schema<CommentModel>({
     // comments by post, and the cascade when a post is deleted
     index: true,
   },
-  date: {
+  createdAt: {
     type: Date,
-    default: Date.now,
+    default: createdAtDefault,
   },
 })
 

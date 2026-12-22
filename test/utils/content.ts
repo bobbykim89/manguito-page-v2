@@ -10,7 +10,7 @@ export const insertPost = async (authorId: string): Promise<string> => {
     content: 'a post about Manguito',
     imageId: 'fake-folder/seeded',
     author: oid(authorId),
-    date: new Date(),
+    createdAt: new Date(),
     updatedAt: new Date(),
   })
   return res.insertedId.toString()
@@ -34,7 +34,7 @@ export const insertPosts = async (
     content: `post ${i}`,
     imageId: `fake-folder/seeded-${i}`,
     author: oid(authorId),
-    date: new Date(opts.sameDate ? start : start - i * 1000),
+    createdAt: new Date(opts.sameDate ? start : start - i * 1000),
     updatedAt: new Date(),
   }))
   await conn.connection.collection('posts').insertMany(docs)
@@ -52,7 +52,7 @@ export const insertComment = async (
     text: 'cute bird',
     author: oid(authorId),
     post: oid(postId),
-    date: new Date(),
+    createdAt: new Date(),
   })
   return res.insertedId.toString()
 }

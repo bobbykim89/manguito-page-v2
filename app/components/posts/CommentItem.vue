@@ -25,7 +25,7 @@ const onDelete = () => {
     <p>{{ comment.text }}</p>
     <div class="text-end text-sm text-dark-2">
       <p>{{ comment?.author.name }}</p>
-      <p><LocalDate :datetime="comment.date" /></p>
+      <p><LocalDate :datetime="comment.createdAt" /></p>
       <div
         v-if="isManagerOrUp || isAuthor"
         class="mt-3xs flex justify-end gap-2"

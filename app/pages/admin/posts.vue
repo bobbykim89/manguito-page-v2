@@ -58,7 +58,7 @@ const onDelete = async (id: string) => {
             </p>
             <div class="text-end text-sm text-dark-2">
               <p>{{ post?.author.name }}</p>
-              <p><LocalDate :datetime="post.date" /></p>
+              <p><LocalDate :datetime="post.createdAt" /></p>
             </div>
           </div>
           <div class="flex items-center justify-end md:justify-center">

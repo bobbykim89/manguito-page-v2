@@ -1,5 +1,6 @@
 import { Schema, model, type HydratedDocument, type Types } from 'mongoose'
 import { LIMITS } from '../dto/limits'
+import { createdAtDefault } from './createdAtDefault'
 
 const modelName: string = 'post'
 
@@ -8,7 +9,7 @@ export interface PostModel {
   content: string
   imageId: string
   author: Types.ObjectId
-  date: Date
+  createdAt: Date
   updatedAt: Date
 }
 export type PostDocument = HydratedDocument<PostModel>
@@ -27,9 +28,9 @@ const postSchema: Schema<PostModel> = new Schema<PostModel>({
     type: Schema.Types.ObjectId,
     ref: 'user',
   },
-  date: {
+  createdAt: {
     type: Date,
-    default: Date.now,
+    default: createdAtDefault,
   },
   updatedAt: {
     type: Date,
@@ -37,8 +38,8 @@ const postSchema: Schema<PostModel> = new Schema<PostModel>({
   },
 })
 
-// every list sorts by date, newest first
-postSchema.index({ date: -1 })
+// every list sorts by createdAt, newest first
+postSchema.index({ createdAt: -1 })
 
 export const Post = model<PostModel>(modelName, postSchema)
 

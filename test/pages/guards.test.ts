@@ -71,7 +71,7 @@ describe('route guards on first load', () => {
       content: 'hello manguito',
       imageId: 'test/manguito-image',
       author: new mongoose.Types.ObjectId(id),
-      date: new Date(),
+      createdAt: new Date(),
       updatedAt: new Date(),
     })
     try {

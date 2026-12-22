@@ -16,7 +16,7 @@ const comment = {
   text: 'cute bird',
   author: { _id: 'u2', name: 'kiwi' },
   post: { _id: 'p1' },
-  date: '2026-11-20T00:00:00.000Z',
+  createdAt: '2026-11-20T00:00:00.000Z',
 }
 
 describe('admin comments delete', () => {
