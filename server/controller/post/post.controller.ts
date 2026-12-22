@@ -37,7 +37,7 @@ export class PostController {
   }
 
   /**
-   * One page of the list, newest first (`date`, then `_id`, descending). The
+   * One page of the list, newest first (`createdAt`, then `_id`, descending). The
    * next page starts strictly after `cursor`, so posts created or deleted in
    * between neither repeat nor shift the rest.
    */
@@ -51,8 +51,8 @@ export class PostController {
     const after = cursor ? decodePostCursor(cursor) : null
     // hydrated: author is populated from users that may lack schema defaults
     const found = await this.postModel
-      .find(after ? olderThan(after.date, after.id) : {})
-      .sort({ date: -1, _id: -1 })
+      .find(after ? olderThan(after.createdAt, after.id) : {})
+      .sort({ createdAt: -1, _id: -1 })
       .limit(limit + 1)
       .populate('author', 'name')
     const posts = found.slice(0, limit)
@@ -76,17 +76,17 @@ export class PostController {
       .findById(postId)
       .populate('author', 'name')
     if (!post) throw apiError('NOT_FOUND', "This post doesn't exist.")
-    const newestFirst = { date: -1, _id: -1 } as const
-    const oldestFirst = { date: 1, _id: 1 } as const
+    const newestFirst = { createdAt: -1, _id: -1 } as const
+    const oldestFirst = { createdAt: 1, _id: 1 } as const
     const idOnly = (
       filter: object,
       sort: typeof newestFirst | typeof oldestFirst,
     ) => this.postModel.findOne(filter).sort(sort).select('_id').lean()
     const next =
-      (await idOnly(olderThan(post.date, post._id), newestFirst)) ??
+      (await idOnly(olderThan(post.createdAt, post._id), newestFirst)) ??
       (await idOnly({}, newestFirst))
     const prev =
-      (await idOnly(newerThan(post.date, post._id), oldestFirst)) ??
+      (await idOnly(newerThan(post.createdAt, post._id), oldestFirst)) ??
       (await idOnly({}, oldestFirst))
     return {
       post,
@@ -104,7 +104,7 @@ export class PostController {
     // lean is safe here: neither field has a schema default
     return await this.postModel
       .find({})
-      .sort({ date: -1 })
+      .sort({ createdAt: -1 })
       .select('id imageId')
       .lean()
   }

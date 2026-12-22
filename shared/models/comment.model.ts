@@ -8,7 +8,7 @@ export interface CommentModel {
   text: string
   author: Types.ObjectId
   post: Types.ObjectId
-  date: Date
+  createdAt: Date
 }
 
 export type CommentDocument = HydratedDocument<CommentModel>
@@ -29,7 +29,7 @@ const commentSchema: Schema<CommentModel> = new Schema<CommentModel>({
     // comments by post, and the cascade when a post is deleted
     index: true,
   },
-  date: {
+  createdAt: {
     type: Date,
     default: Date.now,
   },

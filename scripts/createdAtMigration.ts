@@ -56,12 +56,10 @@ export const runCleanup = async (
   opts: { apply: boolean },
 ): Promise<CleanupResult> => {
   const stranded = await perCollection((name) =>
-    db
-      .collection(name)
-      .countDocuments({
-        date: { $exists: true },
-        createdAt: { $exists: false },
-      }),
+    db.collection(name).countDocuments({
+      date: { $exists: true },
+      createdAt: { $exists: false },
+    }),
   )
   const unset = await perCollection(async (name) => {
     const coll = db.collection(name)

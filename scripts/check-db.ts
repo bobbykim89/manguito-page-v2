@@ -207,9 +207,9 @@ const main = async () => {
   // answer without that field.
   section('Fields filled in from schema defaults')
   const defaulted: [mongoose.mongo.Collection, string[]][] = [
-    [users, ['role', 'date', 'updatedAt']],
-    [posts, ['date', 'updatedAt']],
-    [comments, ['date']],
+    [users, ['role', 'createdAt', 'updatedAt']],
+    [posts, ['createdAt', 'updatedAt']],
+    [comments, ['createdAt']],
   ]
   for (const [coll, fields] of defaulted) {
     for (const field of fields) {

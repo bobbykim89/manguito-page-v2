@@ -34,13 +34,13 @@ describe('database indexes', () => {
     while (!ok && Date.now() < deadline) {
       ok =
         hasIndex(await indexesOf('users'), { name: 1 }, true) &&
-        hasIndex(await indexesOf('posts'), { date: -1 }) &&
+        hasIndex(await indexesOf('posts'), { createdAt: -1 }) &&
         hasIndex(await indexesOf('comments'), { post: 1 }) &&
         hasIndex(await indexesOf('tokens'), { userId: 1 }, true)
       if (!ok) await new Promise((r) => setTimeout(r, 100))
     }
     expect(hasIndex(await indexesOf('users'), { name: 1 }, true)).toBe(true)
-    expect(hasIndex(await indexesOf('posts'), { date: -1 })).toBe(true)
+    expect(hasIndex(await indexesOf('posts'), { createdAt: -1 })).toBe(true)
     expect(hasIndex(await indexesOf('comments'), { post: 1 })).toBe(true)
     expect(hasIndex(await indexesOf('tokens'), { userId: 1 }, true)).toBe(true)
   })

@@ -11,7 +11,7 @@ export interface UserModel {
   email: string
   password: string
   role: UserRoleType
-  date: Date
+  createdAt: Date
   updatedAt: Date
   /** Bumped by an email password reset; tokens signed with another value are dead. */
   tokenVersion: number
@@ -44,7 +44,7 @@ const userSchema: Schema<UserModel> = new Schema<UserModel>(
       type: String,
       default: 'USER',
     },
-    date: {
+    createdAt: {
       type: Date,
       default: Date.now,
     },

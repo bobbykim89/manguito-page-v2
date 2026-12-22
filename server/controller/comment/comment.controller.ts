@@ -7,7 +7,7 @@ import { apiError, getCurrentUser, parseObjectId } from '../../utils'
 
 const COMMENT_FIELDS = [
   { path: 'author', select: 'id name' },
-  { path: 'post', select: 'id date updatedAt' },
+  { path: 'post', select: 'id createdAt updatedAt' },
 ]
 
 export class CommentController {

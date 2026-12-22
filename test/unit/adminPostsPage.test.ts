@@ -16,7 +16,7 @@ const post = (id: string) => ({
   content: `post ${id}`,
   imageId: `fake/${id}`,
   author: { _id: 'a1', name: 'mango' },
-  date: '2026-11-20T00:00:00.000Z',
+  createdAt: '2026-11-20T00:00:00.000Z',
   updatedAt: '2026-11-20T00:00:00.000Z',
 })
 

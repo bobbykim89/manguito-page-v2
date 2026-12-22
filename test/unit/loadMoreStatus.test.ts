@@ -17,7 +17,7 @@ const p = (id: string) => ({
   content: 'hi',
   imageId: `fake/${id}`,
   author: { _id: 'u1', name: 'mango' },
-  date: '2026-11-20T00:00:00.000Z',
+  createdAt: '2026-11-20T00:00:00.000Z',
   updatedAt: '2026-11-20T00:00:00.000Z',
 })
 const flush = (ms = 60) => new Promise((resolve) => setTimeout(resolve, ms))
