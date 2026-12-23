@@ -13,8 +13,8 @@
  * let it deploy; copy again as soon as the deploy is live (for documents the
  * old version created in between); cleanup once the new version has proved
  * itself. Don't create posts between the two copies: until the second one, a
- * post the old version wrote has no createdAt, so the new version shows its
- * date (the schema default reads date) but sorts it after every other post.
+ * post the old version wrote has no createdAt, so the new version shows the
+ * request time as its date and sorts it after every other post.
  * Rolling back to the old version before cleanup shows posts the new version
  * created with their request time and last in the list.
  *

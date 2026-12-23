@@ -7,9 +7,7 @@ import { apiError, getCurrentUser, parseObjectId } from '../../utils'
 
 const COMMENT_FIELDS = [
   { path: 'author', select: 'id name' },
-  // date: a post the old version wrote has only that until the migration's
-  // second copy, and the createdAt default reads it (createdAtDefault.ts)
-  { path: 'post', select: 'id createdAt updatedAt date' },
+  { path: 'post', select: 'id createdAt updatedAt' },
 ]
 
 export class CommentController {
